@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Prevent browser extension injection traps (e.g. TronLink) from throwing unhandled proxy errors
+      (function() {
+        window.addEventListener('error', function(e) {
+          if (e.message && (e.message.includes('tronlinkParams') || e.message.includes('trap returned falsish'))) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return true;
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(e) {
+          if (e.reason && e.reason.message && (e.reason.message.includes('tronlinkParams') || e.reason.message.includes('trap returned falsish'))) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        }, true);
+
+        try {
+          var dummyParams = undefined;
+          Object.defineProperty(window, 'tronlinkParams', {
+            get: function() { return dummyParams; },
+            set: function(val) { dummyParams = val; return true; },
+            configurable: true,
+            enumerable: true
+          });
+        } catch(e) {}
+      })();
+    </script>
+    <title>Jayanta Mahato — Full-Stack Web Developer</title>
+    <meta name="description" content="Portfolio of Jayanta Mahato, Full-Stack Web Developer proficient in React, Next.js, Node.js, and modern web applications." />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#0A0A0F] text-[#F5F5F7] antialiased selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
